@@ -4,17 +4,35 @@ POST  http://127.0.0.1:8000/accounts/register/
 Content-Type: application/json
 
 {
-    "username":"aleena_sajo1",
-    "email":"aleenasajo089@gmail.com",
+    "username":"trainer1",
+    "email":"trainer1@gmail.com",
     "password":"password@123",
-    "phone":"6282745612",
-    "role":"student"
+    "phone":"6282745321",
+    "role":"trainer"
 }
+
+#api call for fetching token
+###
+POST http://127.0.0.1:8000/accounts/token/
+Content-Type: application/json
+
+{
+    "username":"trainer1",
+    "password":"password@123"
+}
+
+#api call for fetch curent user
+###
+GET  http://127.0.0.1:8000/accounts/me/
+Accept: application/json
+Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
+
 #=================Trainer=======================
 #api call for retrieving trainer details
 ###
-GET http://127.0.0.1:8000/trainer/2/
+GET http://127.0.0.1:8000/trainer/1/
 Accept: application/json
+Authorization: Token 1ec4422ae7638469ff4d32b9a117bc0e91039a6f
 
 #api call for updating trainer details
 ###
@@ -41,12 +59,13 @@ Accept: application/json
 
 #api call for retriving student details
 ###
-GET  http://127.0.0.1:8000/student/1/
+GET  http://127.0.0.1:8000/student/3/
 Accept: application/json
+Authorization: Token 1ec4422ae7638469ff4d32b9a117bc0e91039a6f
 
 #api call for updating student details
 ###
-PUT http://127.0.0.1:8000/student/1/
+PUT http://127.0.0.1:8000/student/4/
 Content-Type: application/json
 
 {
@@ -65,3 +84,46 @@ Content-Type: application/json
 ###
 DELETE http://127.0.0.1:8000/student/2/
 Accept: application/json
+
+#=================course=========================
+#api call for listing course
+###
+GET  http://127.0.0.1:8000/course/
+Accept: application/json
+Authorization: Token  39bf554774cc22e7a038b00cdc79f2a5ade73bc7
+
+#api call for creating course
+###
+POST http://127.0.0.1:8000/course/
+Content-Type: application/json
+Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
+
+{
+    "title": "Python",
+    "description": "Learn Python",
+    "duration": "3 months"
+}
+
+#api call for retriving  course details
+###
+GET http://127.0.0.1:8000/course/1/
+Accept: application/json
+Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
+
+#api call for updating course
+###
+PUT http://127.0.0.1:8000/course/1/
+Content-Type: application/json
+Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
+
+{
+    "title": "Python",
+    "description": "Learn Python",
+    "duration": "5 months"
+}
+
+#api call for deleting course
+###
+DELETE http://127.0.0.1:8000/course/1/
+Accept: application/json
+Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7

@@ -3,10 +3,14 @@ from django.shortcuts import render,get_object_or_404
 from rest_framework.generics import CreateAPIView
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from  rest_framework import authentication
+from rest_framework import permissions
 
 from accounts.seriaizers import UserSerializer
 from accounts.seriaizers import TrainerProfileSerializer,StudentProfileSerializer
 from accounts.models import TrainerProfile,StudentProfile
+from accounts.models import User
+from accounts.permissions import IsOwner
 
 
 
@@ -16,7 +20,27 @@ class SignUpView(CreateAPIView):
 
     serializer_class=UserSerializer
 
+#fetching token user detail view
+class AuthUserDetailView(APIView):
+
+    authentication_classes=[authentication.TokenAuthentication]
+
+    permission_classes=[permissions.IsAuthenticated]
+
+    def get(self,request):
+
+        user_object=User.objects.get(id=request.user.id)
+
+        serializer_instance=UserSerializer(user_object)
+
+        return Response(serializer_instance.data)
+    
+
 class TrainerRetriveUpdateDeleteView(APIView):
+
+    authentication_classes=[authentication.TokenAuthentication]
+
+    permission_classes=[IsOwner]
 
 
     def get(self,request,pk=None):
@@ -62,6 +86,9 @@ class TrainerRetriveUpdateDeleteView(APIView):
         return  Response(response_data)
 
 class StudentRetriveUpdateDeleteView(APIView):
+
+    authentication_classes=[authentication.TokenAuthentication]
+    permission_classes=[IsOwner]
 
     
     

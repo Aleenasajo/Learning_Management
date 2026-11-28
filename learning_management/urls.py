@@ -20,11 +20,28 @@ from django.urls import path
 from accounts.views import SignUpView
 from accounts.views import TrainerRetriveUpdateDeleteView
 from accounts.views import StudentRetriveUpdateDeleteView
+from accounts.views import AuthUserDetailView
+
+from rest_framework.authtoken.views import ObtainAuthToken
+
+from course.views import CourseListCreateView
+from course.views import CourseRetrieveUpdateDeleteView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    #======account=======
 
     path('accounts/register/',SignUpView.as_view()),
+    path('accounts/token/',ObtainAuthToken.as_view()),
+    path('accounts/me/',AuthUserDetailView.as_view()),
+
+    #=============student,trainer=======================
     path('trainer/<int:pk>/',TrainerRetriveUpdateDeleteView.as_view()),
-    path('student/<int:pk>/',StudentRetriveUpdateDeleteView.as_view())
+    path('student/<int:pk>/',StudentRetriveUpdateDeleteView.as_view()),
+    #============course====================================
+    path('course/',CourseListCreateView.as_view()),
+    path('course/<int:pk>/',CourseRetrieveUpdateDeleteView.as_view()),
+
+
+
 ]
