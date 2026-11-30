@@ -1,8 +1,11 @@
 from rest_framework import serializers
 from modules.models import Module
+from lessons.serializers import LessonSerializer
 
 
 class ModuleSerializer(serializers.ModelSerializer):
+
+    lessons=LessonSerializer(many=True,read_only=True)
     
     class Meta:
 

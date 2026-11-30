@@ -21,12 +21,20 @@ class CourseListCreateView(ListCreateAPIView):
     def get_permissions(self):
 
         if self.request.method == 'GET':
-            return [permissions.IsAuthenticated(), IsStudent()]
+            return [permissions.IsAuthenticated()]
 
         return [permissions.IsAuthenticated(), IsTrainer()]
 
     def perform_create(self, serializer):
         serializer.save(trainer=self.request.user.trainer_profile)
+
+    def get_queryset(self):
+
+        if self.request.user.role == 'trainer':
+            
+            return Courses.objects.filter(trainer=self.request.user.trainer_profile)
+
+        return Courses.objects.all()
 
 
 class CourseRetrieveUpdateDeleteView(RetrieveUpdateDestroyAPIView):

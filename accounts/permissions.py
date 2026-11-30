@@ -37,6 +37,37 @@ class IsCourseOwnerOrStudent(BasePermission):
 
         if request.user.role == 'trainer':
 
-            return (request.method not in SAFE_METHODS and request.user == obj.trainer.user)
+            return  request.user == obj.trainer.user
+
+        return False
+
+from rest_framework.permissions import BasePermission, SAFE_METHODS
+
+
+class IsModuleOwnerOrStudent(BasePermission):
+
+    def has_object_permission(self, request, view, obj):
+
+        if request.user.role == 'student':
+            
+            return request.method in SAFE_METHODS
+
+        if request.user.role == 'trainer':
+
+            return request.user == obj.course.trainer.user
+
+        return False
+    
+class IsLessonOwnerOrStudent(BasePermission):
+
+    def has_object_permission(self, request, view, obj):
+
+        if request.user.role == 'student':
+
+            return request.method in SAFE_METHODS
+
+        if request.user.role == 'trainer':
+            
+            return request.user == obj.module.course.trainer.user
 
         return False

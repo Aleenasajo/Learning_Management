@@ -106,13 +106,13 @@ Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
 
 #api call for retriving  course details
 ###
-GET http://127.0.0.1:8000/course/1/
+GET http://127.0.0.1:8000/course/4/
 Accept: application/json
 Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
 
 #api call for updating course
 ###
-PUT http://127.0.0.1:8000/course/1/
+PUT http://127.0.0.1:8000/course/2/
 Content-Type: application/json
 Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
 
@@ -125,5 +125,89 @@ Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
 #api call for deleting course
 ###
 DELETE http://127.0.0.1:8000/course/1/
+Accept: application/json
+Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
+
+#=============modules=================
+#api call for list modules
+###
+GET http://127.0.0.1:8000/course/4/modules/
+Accept: application/json
+Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
+#api call for post module
+###
+POST http://127.0.0.1:8000/course/4/modules/
+Content-Type: application/json
+Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
+
+{
+    "title": "Django Basics",
+    "description": "Introduction to Django"
+}
+
+#api call for retrieving modules
+###
+GET http://127.0.0.1:8000/modules/4/
+Accept: application/json
+Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
+
+#api call for updating modules
+###
+PUT http://127.0.0.1:8000/modules/2/
+Content-Type: application/json
+Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
+
+{
+    "title": "Django Basics",
+    "description": "Introduction to Python Django"
+}
+
+#api call for Deleting module
+
+###
+DELETE  http://127.0.0.1:8000/modules/2/
+Accept: application/json
+Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
+
+
+#=========================lessons===============
+#api call for listing lessons
+###
+GET http://127.0.0.1:8000/modules/4/lessons/
+Accept: application/json
+Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
+
+#api call for creating a lessons
+###
+
+POST http://127.0.0.1:8000/modules/4/lessons/
+Content-Type: application/json
+Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
+
+{
+    "title":"introduction to python",
+    "content":"python is a programming language"
+}
+
+#api call for retrieving lessons
+###
+GET http://127.0.0.1:8000/lessons/1/
+Accept: application/json
+Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
+
+#api call for updating lessons
+###
+PUT http://127.0.0.1:8000/lessons/1/
+Content-Type: application/json
+Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7
+
+{
+    "title":"introduction to python",
+    "content":"python is a programming "
+}
+
+#api call for deleting lesson
+###
+DELETE http://127.0.0.1:8000/lessons/1/
 Accept: application/json
 Authorization: Token 39bf554774cc22e7a038b00cdc79f2a5ade73bc7

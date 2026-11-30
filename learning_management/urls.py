@@ -27,6 +27,12 @@ from rest_framework.authtoken.views import ObtainAuthToken
 from course.views import CourseListCreateView
 from course.views import CourseRetrieveUpdateDeleteView
 
+from modules.views import ModuleCreateView
+from modules.views import ModuleRetrieveUpdateDeleteView
+
+from lessons.views import LessonCreateView
+from lessons.views import LessonRetrieveUpdateDeleteView
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     #======account=======
@@ -38,9 +44,22 @@ urlpatterns = [
     #=============student,trainer=======================
     path('trainer/<int:pk>/',TrainerRetriveUpdateDeleteView.as_view()),
     path('student/<int:pk>/',StudentRetriveUpdateDeleteView.as_view()),
+
     #============course====================================
     path('course/',CourseListCreateView.as_view()),
     path('course/<int:pk>/',CourseRetrieveUpdateDeleteView.as_view()),
+
+    #=====================modules=========================================
+
+    path('course/<int:pk>/modules/',ModuleCreateView.as_view()),
+    path('modules/<int:pk>/',ModuleRetrieveUpdateDeleteView.as_view()),
+
+    #=====================lessons===============================
+
+    path('modules/<int:pk>/lessons/',LessonCreateView.as_view()),
+
+    path('lessons/<int:pk>/',LessonRetrieveUpdateDeleteView.as_view()),
+
 
 
 
